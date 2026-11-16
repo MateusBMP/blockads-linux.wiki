@@ -22,8 +22,13 @@ A sandboxed local DNS filter (`blockadsd`) answers on the privileged loopback po
 - [[Usage]]: GUI and `blockadsctl`
 - [[Configuration]]: DNS upstreams, filter lists, rules, trusted networks, containers and VMs, `firewall.conf`
 - [[Troubleshooting and Recovery]]: status, diagnostics and emergency revert
+- [[Security]]: reporting vulnerabilities, threat model and defences
 - [[Development]]: running from source, tests, CI, translations
 - [[Roadmap]]
+
+## Security
+
+Report vulnerabilities privately with GitHub's [vulnerability reporting](https://github.com/MateusBMP/blockads-linux/security/advisories/new), never in a public issue. See [[Security]] and [SECURITY.md](https://github.com/MateusBMP/blockads-linux/blob/main/SECURITY.md).
 
 ## License
 

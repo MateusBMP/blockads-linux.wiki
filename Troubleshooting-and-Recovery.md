@@ -14,7 +14,7 @@ The tray icon is green while protected, yellow when something needs attention (f
 
 ## Diagnostics report
 
-Advanced → *Save diagnostics…* in the GUI, or `blockadsctl diagnostics`. It writes a local JSON file with versions, status, the firewall state and recent errors (no query log). Nothing is sent anywhere; attach it to an issue if you want help.
+Advanced → *Save diagnostics…* in the GUI, or `blockadsctl diagnostics`. It writes a local JSON file with versions, status, the firewall state and recent errors (no query log). Nothing is sent anywhere; attach it to an issue if you want help. If you found a security problem, use the private [vulnerability report](https://github.com/MateusBMP/blockads-linux/security/advisories/new) instead of an issue (see [[Security]]).
 
 ## Common situations
 
