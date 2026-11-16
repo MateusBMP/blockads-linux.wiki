@@ -11,13 +11,23 @@ Start **BlockAds** from the application menu, or run `blockads` (`--hidden` star
 - **Rules**: your block and allow rules, import from a file or the clipboard (hosts, adblock or plain format) and export.
 - **DNS**: upstream presets, custom servers and stamps, "encrypted only", block response, SafeSearch, YouTube Restricted.
 - **Networks**: the current connection and trusted networks.
-- **Settings / Advanced / About**: theme, language (English, Português do Brasil), notifications, backup and restore, diagnostics, firewall options.
+- **Settings / Advanced / About**: theme, language (English, Português do Brasil), notifications, backup and restore, diagnostics, firewall options; the About page shows the version, copyright, licence, the credit to blockads-android and each filter list's origin.
 
 The **tray icon** shows the state (green: protected, yellow: needs attention, e.g. partial protection, grey: paused, red: off) and has toggle and pause actions. Actions that weaken protection ask for the admin password once (see [[Architecture#d-bus-api-and-permissions]]).
 
 ## blockadsctl
 
-`blockadsctl` talks to the daemon over the system D-Bus. `--no-ask-password` never prompts for authentication.
+`blockadsctl` talks to the daemon over the system D-Bus. `--no-ask-password` never prompts for authentication, and `--version` prints the version, copyright and licence (as do `blockads`, `blockadsd`, `blockads-update` and `blockads-fw`):
+
+```
+$ blockadsctl --version
+blockadsctl (blockads-linux) 0.1.0.dev0
+Copyright (C) 2026 MateusBMP
+License GPLv3: GNU GPL version 3 only <https://www.gnu.org/licenses/gpl-3.0.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Based on blockads-android <https://github.com/pass-with-high-score/blockads-android>; see NOTICE.
+```
 
 | Command | Does |
 |---|---|

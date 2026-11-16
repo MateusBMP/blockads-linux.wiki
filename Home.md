@@ -32,4 +32,8 @@ Report vulnerabilities privately with GitHub's [vulnerability reporting](https:/
 
 ## License
 
-GPL-3.0, the same as blockads-android. The ported parser logic, the catalog and the DoH list are derived works, credited in `NOTICE` and on the About page.
+Copyright (C) 2026 MateusBMP. Free software under the GNU General Public License, version 3 only (`GPL-3.0-only`), with ABSOLUTELY NO WARRANTY, to the extent permitted by law. See [LICENSE](https://github.com/MateusBMP/blockads-linux/blob/main/LICENSE).
+
+It is a port of, and partly derived from, [blockads-android](https://github.com/pass-with-high-score/blockads-android) (GPL-3.0); [NOTICE](https://github.com/MateusBMP/blockads-linux/blob/main/NOTICE) lists the derived parts. Filter lists are not redistributed: each is downloaded from its original publisher and keeps its own licence (the Filters page shows where each comes from).
+
+Every program prints its version, copyright and licence with `--version`; the GUI shows them on its About page.
