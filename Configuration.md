@@ -1,6 +1,6 @@
 # Configuration
 
-Everything except the firewall options is stored by the daemon in `/var/lib/blockads-linux/` and changed through the GUI or [[Usage|blockadsctl]].
+Everything except the firewall options is stored by the daemon in `/var/lib/blockads-linux/` and changed through the GUI or [[blockadsctl|Usage]].
 
 ## DNS upstream
 
