@@ -24,7 +24,7 @@ Only the latest commit on `main` is supported while the project is pre-alpha.
 - **polkit on every D-Bus call.** See [[Architecture#d-bus-api-and-permissions]]. Interactive authentication only when the client allows it; sizes and in-flight calls are limited before polkit is asked.
 - **Verified, fail-open firewall changes.** Own chains only, a live probe after every apply, revert on every stop and failure (with a POSIX `sh` fallback copied to `/run`), never persisted.
 - **No open resolver.** The bridge listener accepts only redirected (`ctstate DNAT`) packets, and the daemon answers only sources in the subnets of the configured bridge interfaces.
-- **Privacy.** No telemetry; lists come from their original publishers and are compiled locally; no per-query D-Bus signals (the system bus broadcasts them); query names are escaped in the GUI and notifications; CSV export guards against formula injection; core dumps are disabled. A unit test checks every URL in the code against an allowlist, and the GUI tests run in a namespace without network.
+- **Privacy.** No telemetry; lists come from their original publishers and are compiled locally; no per-query D-Bus signals (the system bus broadcasts them); query names are escaped in the GUI and notifications; CSV export guards against formula injection; core dumps are disabled. A unit test checks that every catalog list URL is an original HTTPS publisher URL (never the upstream project's compile servers), and the GUI tests also run in a network namespace without network (`tests/netns/gui_offline.sh`).
 
 ## Known limitations
 
