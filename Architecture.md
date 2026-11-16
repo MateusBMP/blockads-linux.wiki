@@ -20,7 +20,7 @@
 
 | Component | Runs as | Does | Never does |
 |---|---|---|---|
-| `blockadsd.socket`, `blockadsd-ipv6.socket` | PID 1 | Hold the privileged port 153 across daemon restarts, so no local user can grab it after a crash | — |
+| `blockadsd.socket`, `blockadsd-ipv6.socket` (and the opt-in `blockadsd-bridge.socket`, port 154, see [[Configuration#containers-and-vms-bridge-redirect]]) | PID 1 | Hold the privileged port 153 across daemon restarts, so no local user can grab it after a crash | — |
 | `blockadsd` | `blockads`, no capabilities, full systemd sandbox | DNS serving, matching, upstreams, logs and statistics, D-Bus API, health probe | Parse list text, touch the firewall, use the system resolver, bind sockets |
 | `blockads-update` | `blockads`, sandboxed oneshot, `MemoryMax=768M`, low CPU/IO weight | Download the original lists over HTTPS, compile them, swap the manifest atomically | Read the query log |
 | `blockads-fw` (+ `blockads-fw-emergency.sh`, `blockads-failsafe.service`) | root, only from systemd hooks or `pkexec` | Apply, verify and revert iptables rules; edit `/etc/blockads-linux/firewall.conf` | Use the network, import third-party code, read anything `blockads` can write |
@@ -56,7 +56,7 @@ IPv6 gets the same rules with `ip6tables` when `::1`, ip6 `nat` and a `[::1]:153
 | Failure | Outcome |
 |---|---|
 | Crash or `kill -9` | PID 1 keeps the socket; `ExecStopPost` reverts at once, then restart and re-apply |
-| Hang | Watchdog, kill, revert, restart |
+| Hang | Watchdog (15 s), kill, revert, restart; DNS is unanswered until the watchdog fires |
 | Rules flushed (`iptables -F`, `nft flush ruleset`, firewalld reload) | Probe detects it, restart, re-apply |
 | Upstream down, captive portal, wrong clock | Fallback to the network DNS, still filtered |
 | Port 153 taken or not privileged | No rules applied; the GUI shows the cause |

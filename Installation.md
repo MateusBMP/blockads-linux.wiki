@@ -1,6 +1,6 @@
 # Installation
 
-> Packages are built from the source tree; there are no published releases or repositories yet. Every package installs everything and **enables nothing**: see [Turning protection on](#turning-protection-on).
+> Packages for Debian, Ubuntu and Arch are attached to each [release](https://github.com/MateusBMP/blockads-linux/releases); there is no package repository yet. Every package installs everything and **enables nothing**: see [Turning protection on](#turning-protection-on).
 
 ## Supported systems
 
@@ -15,6 +15,8 @@ x86_64 systems with systemd, iptables 1.8.9 or later (nft or legacy backend) and
 | Fedora 44 | 3.14 | containers, qemu VM |
 | Arch Linux | rolling | containers, qemu VM |
 
+CI also builds, lints, installs and removes the real package on every push for Debian 12/13, Ubuntu 24.04/26.04 and Arch.
+
 Derivatives (Manjaro, Linux Mint, Pop!_OS, ...) are expected to work but are not tested in CI. Ubuntu 22.04 is not supported: its polkit 0.105 has no JavaScript rules.
 
 ## Dependencies
@@ -25,6 +27,23 @@ Derivatives (Manjaro, Linux Mint, Pop!_OS, ...) are expected to work but are not
 | GUI | `python3-pyqt6` | `python3-pyqt6` | `python-pyqt6` |
 | Building translations | `qt6-l10n-tools` | `qt6-linguist` | `qt6-tools` |
 
+## From a release
+
+Download the file for your distribution from the [latest release](https://github.com/MateusBMP/blockads-linux/releases/latest), together with `SHA256SUMS`. `<v>` is the version.
+
+| Distribution | Command |
+|---|---|
+| Debian 12 | `sudo apt install ./blockads-linux_<v>_debian12_all.deb` |
+| Debian 13 | `sudo apt install ./blockads-linux_<v>_debian13_all.deb` |
+| Ubuntu 24.04 | `sudo apt install ./blockads-linux_<v>_ubuntu2404_all.deb` |
+| Ubuntu 26.04 | `sudo apt install ./blockads-linux_<v>_ubuntu2604_all.deb` |
+| Arch Linux / Manjaro | `sudo pacman -U blockads-linux-<v>-1-any.pkg.tar.zst` |
+| Others (Fedora, ...) | `tar xf blockads-linux-<v>.tar.gz && cd blockads-linux-<v> && make && sudo make install` |
+
+Check the downloads first: `sha256sum -c SHA256SUMS --ignore-missing`. Then go to [Turning protection on](#turning-protection-on).
+
+The sections below build the same packages from the source tree.
+
 ## Arch Linux / Manjaro
 
 ```sh
@@ -34,7 +53,7 @@ make arch-pkg                     # make dist (a tarball of the tree) + makepkg
 sudo pacman -U packaging/arch/blockads-linux-*.pkg.tar.zst
 ```
 
-The PKGBUILD packages a source tarball of the checkout; for a release it would point at the tagged GitHub archive instead. A pacman hook restarts a running daemon after the package or one of its Python libraries is upgraded. Removing the package (`pacman -R blockads-linux`) stops the service and removes the firewall rules first.
+The PKGBUILD packages a source tarball of the checkout. A pacman hook restarts a running daemon after the package or one of its Python libraries is upgraded. Removing the package (`pacman -R blockads-linux`) stops the service and removes the firewall rules first.
 
 ## Debian 12/13, Ubuntu 24.04/26.04
 

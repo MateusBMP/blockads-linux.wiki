@@ -4,7 +4,7 @@
 
 Do not open a public issue. Report it privately with GitHub's [**Report a vulnerability**](https://github.com/MateusBMP/blockads-linux/security/advisories/new) form (the repository's *Security* tab). Only the maintainers see it. The full policy, including what is in scope and what to expect, is in [SECURITY.md](https://github.com/MateusBMP/blockads-linux/blob/main/SECURITY.md).
 
-Only the latest commit on `main` is supported while the project is pre-alpha.
+Only the latest release and the latest commit on `main` are supported; fixes are not backported to older releases.
 
 ## Threat model in short
 

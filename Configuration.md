@@ -5,7 +5,7 @@ Everything except the firewall options is stored by the daemon in `/var/lib/bloc
 ## DNS upstream
 
 - **Presets:** System (the network's DNS), Quad9, AdGuard, Cloudflare (and Family), Google, OpenDNS (and FamilyShield), DNSBunker.
-- **Custom servers:** plain UDP/TCP, DNS over TLS, DNS over HTTPS (HTTP/2), also as `sdns://` stamps. DoQ and DoH3 when `aioquic` is installed.
+- **Custom servers:** plain UDP/TCP, DNS over TLS, DNS over HTTPS (HTTP/2), also as `sdns://` stamps. DNS over QUIC and HTTP/3 are not supported.
 - **Default:** Quad9 over DoH, falling back to Quad9 plain DNS with a visible warning.
 - **Encrypted only** disables the plain fallback. If the clock is wrong (certificates "not yet valid" or "expired"), plain DNS is still allowed for NTP server names only, so the time daemon can fix the clock.
 - When the upstream is unreachable (captive portal, outage) the policy moves to the network's DNS, still filtered. It never turns protection off.
@@ -13,7 +13,7 @@ Everything except the firewall options is stored by the daemon in `/var/lib/bloc
 ## Filter lists
 
 - The catalog has the same ~100 lists as blockads-android, grouped as ads, privacy, social, annoyances, security, regional and other.
-- Defaults: StevenBlack Unified, EasyPrivacy, URLhaus Malicious URL Blocklist, Phishing URL Blocklist, Dandelion Sprout Anti-Malware, uBlock Origin Badware risks.
+- Defaults: StevenBlack Unified, EasyPrivacy, Online Malicious URL Blocklist (from URLhaus data), Phishing URL Blocklist, Dandelion Sprout Anti-Malware, uBlock Origin Badware risks.
 - Lists are downloaded from their original publishers and compiled locally by `blockads-update` (hourly timer; auto-update every 6/12/24/48 h or manual; "unmetered connections only" is available).
 - Custom lists can merge one or more URLs. Adding a URL needs the admin password, because it makes the system download from a new host.
 - Rule syntax is the same as Android's (hosts, adblock and plain domains, matching subdomains). Difference: `@@` exceptions are honored, but only within the list that declares them.

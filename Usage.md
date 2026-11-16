@@ -5,7 +5,7 @@
 Start **BlockAds** from the application menu, or run `blockads` (`--hidden` starts in the tray only). Pages:
 
 - **Home**: protection state, totals, block rate, recent and top blocked domains, bypass warnings.
-- **Log**: the query log with search, filters, time ranges, block/allow actions and CSV export.
+- **Query log**: every query, with search, filters, time ranges, block/allow actions and CSV export.
 - **Statistics**: 24 h / 7 d / 4 w / 12 m charts, top domains, block reasons.
 - **Filters**: the catalog (the same ~100 lists as on Android), custom lists, update now, and **Overlap…**: how many of each list's domains other lists already block, which pairs share the most, and lists that add nothing on their own.
 - **Rules**: your block and allow rules, import from a file or the clipboard (hosts, adblock or plain format) and export.
@@ -21,7 +21,7 @@ The **tray icon** shows the state (green: protected, yellow: needs attention, e.
 
 ```
 $ blockadsctl --version
-blockadsctl (blockads-linux) 0.1.0.dev0
+blockadsctl (blockads-linux) 0.1.0
 Copyright (C) 2026 MateusBMP
 License GPLv3: GNU GPL version 3 only <https://www.gnu.org/licenses/gpl-3.0.html>.
 This is free software: you are free to change and redistribute it.
@@ -36,14 +36,15 @@ Based on blockads-android <https://github.com/pass-with-high-score/blockads-andr
 | `test DOMAIN` | would this domain be blocked, and by which list? |
 | `block` / `unblock` / `allow` / `unallow DOMAIN` | custom rules (with subdomains) |
 | `rules` | list the custom rules |
-| `filters [--all]`, `filters update`, `filters add`, `filters remove` | filter lists |
+| `filters [--all]`, `filters enable ID...`, `filters disable ID...`, `filters update` | list the filter lists, turn lists on or off, download updates now |
+| `filters add NAME URL...`, `filters remove ID` | custom lists (one or more URLs, merged) |
 | `filters overlap [--json]` | how much the enabled lists duplicate each other (per list, per pair, overall) |
 | `log [-n N] [-f] [--verdict blocked] [--search TEXT] [--csv FILE]` | recent queries (`-f` follows) |
 | `stats [24h\|7d\|4w\|12m]`, `top` | statistics and top domains |
 | `feature NAME on\|off` | `safesearch`, `youtube_restricted`, `doh_blocklist`, `cname_check`, `encrypted_only` |
 | `upstream SPEC... [--fallback SPEC...] [--encrypted-only\|--allow-plain]` | DNS servers: presets, `sdns://` stamps or URLs |
 | `logging`, `clear-log` | query log recording; delete the log (statistics are kept) |
-| `networks`, `networks add [--mode pause\|network_dns] [--pin-ap\|--bssid MAC]` | trusted networks (NetworkManager connections); `--pin-ap` trusts a Wi-Fi network only through the current access point |
+| `networks`, `networks add [UUID] [--mode pause\|network_dns] [--pin-ap\|--bssid MAC]`, `networks remove UUID` | trusted networks (NetworkManager connections; `add` without a UUID trusts the current one); `--pin-ap` trusts a Wi-Fi network only through the current access point |
 | `settings`, `backup`, `restore [FILE]`, `reset` | settings as JSON, backup, restore (also BlockAds for Android backups), reset |
 | `diagnostics` | write a diagnostics report (JSON; nothing is sent anywhere) |
 

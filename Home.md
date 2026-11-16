@@ -2,7 +2,7 @@
 
 System-wide blocking of ads, trackers, malware and phishing domains for Linux desktops. It is a port of [blockads-android](https://github.com/pass-with-high-score/blockads-android) that uses the same filter catalog and rule syntax, adapted to Linux.
 
-> **Status: pre-alpha.** The filter engine, DNS resolver, list updates, query log and statistics, root firewall helper, system integration (systemd, D-Bus, polkit), GUI with tray icon, trusted networks and the Android settings import all work. There are no published releases yet; see [[Installation]].
+> **Status: released.** The port is feature-complete: the filter engine, DNS resolver, list updates, query log and statistics, root firewall helper, system integration (systemd, D-Bus, polkit), GUI with tray icon, trusted networks and the Android settings import all work, and every supported distribution is tested in CI. Packages for Debian, Ubuntu and Arch are attached to each [release](https://github.com/MateusBMP/blockads-linux/releases); see [[Installation]].
 
 ## How it works, in one paragraph
 
