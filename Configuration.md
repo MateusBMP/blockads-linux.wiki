@@ -37,7 +37,7 @@ Everything except the firewall options is stored by the daemon in `/var/lib/bloc
 
 ## Trusted networks
 
-Trusted networks are keyed by the NetworkManager connection UUID (not just the Wi-Fi name, so an evil twin with the same SSID is not trusted; the GUI warns about it). Two modes:
+Trusted networks are keyed by the NetworkManager connection UUID. NetworkManager picks a Wi-Fi connection by the network's name, so a look-alike network with the same name (an "evil twin") would activate the same connection and be trusted too. To prevent that, a Wi-Fi network can be **pinned to one access point** (its BSSID): GUI → Networks → "Only through this access point", or `blockadsctl networks add --pin-ap`. A pinned network is trusted only while you are connected through that access point; through any other one it is filtered normally. A network whose Wi-Fi has several access points (mesh, office) then needs one entry per access point, or no pin. Two modes:
 
 - **pause**: no filtering while connected (state `trusted`).
 - **network DNS**: keep filtering but use that network's DNS servers, e.g. for internal names on a work network.
