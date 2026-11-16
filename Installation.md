@@ -1,6 +1,6 @@
 # Installation
 
-> There are no distribution packages yet. Packages for Arch/Manjaro (PKGBUILD), Debian/Ubuntu (`.deb`) and a generic `make install` with an install manifest are the next milestone (M8, see [[Roadmap]]). Until then the only installer is a test script meant for disposable VMs.
+> Packages are built from the source tree; there are no published releases or repositories yet. Every package installs everything and **enables nothing**: see [Turning protection on](#turning-protection-on).
 
 ## Supported systems
 
@@ -25,26 +25,57 @@ Derivatives (Manjaro, Linux Mint, Pop!_OS, ...) are expected to work but are not
 | GUI | `python3-pyqt6` | `python3-pyqt6` | `python-pyqt6` |
 | Building translations | `qt6-l10n-tools` | `qt6-linguist` | `qt6-tools` |
 
-## Installing from source (test machines only)
-
-`tests/vm/install.sh` installs the tree into the real system paths the way a package would, and records every file in `/var/lib/blockads-linux-install.manifest` so that it can be removed exactly.
+## Arch Linux / Manjaro
 
 ```sh
-python3 tools/i18n/update.py --compile    # build the GUI translations (.qm)
-sudo tests/vm/install.sh install          # copies files; enables and starts nothing
-sudo systemctl enable blockadsd.socket blockadsd.service
-sudo systemctl enable --now blockads-update.timer blockads-update.path
-sudo systemctl start blockadsd.socket blockadsd.service   # the service start applies the firewall rules
+git clone https://github.com/MateusBMP/blockads-linux.git
+cd blockads-linux
+make arch-pkg                     # make dist (a tarball of the tree) + makepkg
+sudo pacman -U packaging/arch/blockads-linux-*.pkg.tar.zst
+```
+
+The PKGBUILD packages a source tarball of the checkout; for a release it would point at the tagged GitHub archive instead. A pacman hook restarts a running daemon after the package or one of its Python libraries is upgraded. Removing the package (`pacman -R blockads-linux`) stops the service and removes the firewall rules first.
+
+## Debian 12/13, Ubuntu 24.04/26.04
+
+```sh
+git clone https://github.com/MateusBMP/blockads-linux.git
+cd blockads-linux
+cp -r packaging/debian debian
+sudo apt build-dep ./
+dpkg-buildpackage -us -uc -b
+sudo apt install ../blockads-linux_*_all.deb
+```
+
+`apt remove blockads-linux` stops the service and removes the firewall rules; `apt purge` also deletes the settings, lists and logs in `/var/lib/blockads-linux`. Python byte code is compiled at install time and again after a Python upgrade (dh-python).
+
+## Other distributions: make install
+
+```sh
+make                 # builds the translations; needs lrelease (see Dependencies)
+sudo make install
+sudo make uninstall  # later
+```
+
+- Every installed path is recorded in `/var/lib/blockads-linux-install.manifest`; running `make install` again upgrades.
+- It refuses to overwrite a file it did not install (for example one from a package) and changes nothing in that case.
+- If a copy or a system step fails, the files are put back as they were.
+- A changed `/etc/blockads-linux/firewall.conf` is kept; the new default is written next to it as `firewall.conf.new`.
+- On SELinux systems (Fedora) the executables get the `bin_t` label (`semanage fcontext`), which a systemd service needs for its TCP connections.
+- `make uninstall` stops the units, removes the firewall rules and exactly the recorded files. Settings and logs in `/var/lib/blockads-linux` and the `blockads` user are kept.
+
+## Turning protection on
+
+```sh
+sudo systemctl enable --now blockadsd.service blockads-update.timer blockads-update.path
 blockadsctl status
 ```
 
-On SELinux systems (Fedora) the launchers and the helper must be labeled `bin_t`; the script does this with `chcon`.
+Then open **BlockAds** from the application menu. The GUI can start the service without a password, but only an administrator can enable it at boot.
 
-To remove it (stops the units, reverts the firewall, deletes the recorded files; the state in `/var/lib/blockads-linux` is kept):
+## Test installs in VMs
 
-```sh
-sudo tests/vm/install.sh uninstall
-```
+`tests/vm/install.sh install|uninstall` installs the tree the same way for the disposable test VMs and CI runners.
 
 ## Installed layout
 
